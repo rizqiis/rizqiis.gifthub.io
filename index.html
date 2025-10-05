@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pendaftaran Mahasiswa Baru — Form Multi-Slide</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="container" role="main" aria-labelledby="form-title">
+      <aside class="aside" aria-hidden="false">
+        <div class="brand">
+          <div class="logo">PMB</div>
+          <div>
+            <h1 id="form-title">Pendaftaran Mahasiswa Baru</h1>
+            <p>
+              <!-- Form multi-step — data pribadi, keluarga, pendidikan, program &
+              dokumen -->
+            </p>
+          </div>
+        </div>
+
+        <div class="progress-wrap" aria-hidden="false">
+          <div class="progress" aria-hidden="true">
+            <i id="prog-bar" style="width: 0%"></i>
+          </div>
+          <div class="steps" id="steps">
+            <div class="step">
+              <div class="dot">1</div>
+              <div class="small">Pribadi</div>
+            </div>
+            <div class="step">
+              <div class="dot">2</div>
+              <div class="small">Keluarga</div>
+            </div>
+            <div class="step">
+              <div class="dot">3</div>
+              <div class="small">Pendidikan</div>
+            </div>
+            <div class="step">
+              <div class="dot">4</div>
+              <div class="small">Program</div>
+            </div>
+            <div class="step">
+              <div class="dot">5</div>
+              <div class="small">Dokumen</div>
+            </div>
+            <div class="step">
+              <div class="dot">6</div>
+              <div class="small">Konfirmasi</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="meta">
+          <strong>Petunjuk singkat</strong>
+          <p style="margin: 8px 0 0">
+            Isi setiap slide dan klik <strong>Next</strong>. Form menyimpan
+            sementara pada browser sampai submit.
+          </p>
+        </div>
+      </aside>
+
+      <section class="card" aria-labelledby="form-title">
+        <form id="multiForm" novalidate>
+          <!-- 1. Data Pribadi -->
+          <div class="slide active" data-step="1" aria-live="polite">
+            <h2 class="title">1. Data Pribadi</h2>
+            <p class="desc">Isi data pribadi sesuai KTP / dokumen resmi.</p>
+            <div class="grid">
+              <div>
+                <label for="nama">Nama lengkap *</label>
+                <input id="nama" name="nama" type="text" required />
+              </div>
+              <div>
+                <label for="nik">NIK (Nomor Induk Kependudukan) *</label>
+                <input
+                  id="nik"
+                  name="nik"
+                  type="text"
+                  pattern="\d{6,20}"
+                  title="Masukkan angka"
+                  required
+                />
+              </div>
+              <div>
+                <label for="tempat">Tempat lahir</label>
+                <input id="tempat" name="tempat" type="text" />
+              </div>
+              <div>
+                <label for="tgl">Tanggal lahir</label>
+                <input id="tgl" name="tgl" type="date" />
+              </div>
+              <div>
+                <label for="jk">Jenis Kelamin</label>
+                <select id="jk" name="jk">
+                  <option value="">Pilih</option>
+                  <option>Laki-laki</option>
+                  <option>Perempuan</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div>
+                <label for="agama">Agama</label>
+                <select id="agama" name="agama">
+                  <option value="">Pilih</option>
+                  <option>Islam</option>
+                  <option>Kristen</option>
+                  <option>Katholik</option>
+                  <option>Hindu</option>
+                  <option>Budha</option>
+                  <option>Kepercayaan</option>
+                </select>
+              </div>
+              <div class="full">
+                <label for="alamat">Alamat lengkap (domisili)</label>
+                <textarea
+                  id="alamat"
+                  name="alamat"
+                  placeholder="Jl. contoh No. ..."
+                ></textarea>
+              </div>
+              <div>
+                <label for="telp">Nomor HP *</label>
+                <input
+                  id="telp"
+                  name="telp"
+                  type="text"
+                  pattern="[\d\+\-\s]{6,20}"
+                  required
+                />
+              </div>
+              <div>
+                <label for="email">Email *</label>
+                <input id="email" name="email" type="email" required />
+              </div>
+              <div>
+                <label for="foto">Pas foto (JPEG/PNG) — optional</label>
+                <input id="foto" name="foto" type="file" accept="image/*" />
+              </div>
+            </div>
+            <div class="errors" id="err-1"></div>
+          </div>
+
+          <!-- 2. Data Keluarga -->
+          <div class="slide" data-step="2">
+            <h2 class="title">2. Data Keluarga</h2>
+            <p class="desc">
+              Data orang tua/wali untuk administrasi beasiswa/UKT jika
+              diperlukan.
+            </p>
+            <div class="grid">
+              <div>
+                <label for="nama_ortu">Nama orang tua / wali *</label>
+                <input id="nama_ortu" name="nama_ortu" type="text" required />
+              </div>
+              <div>
+                <label for="hp_ortu">No. HP orang tua</label>
+                <input id="hp_ortu" name="hp_ortu" type="text" />
+              </div>
+              <div>
+                <label for="pekerjaan_ortu">Pekerjaan orang tua</label>
+                <input id="pekerjaan_ortu" name="pekerjaan_ortu" type="text" />
+              </div>
+              <div>
+                <label for="pend_ortu">Pendidikan terakhir orang tua</label>
+                <select id="pend_ortu" name="pend_ortu">
+                  <option value="">Pilih</option>
+                  <option>SD</option>
+                  <option>SMP</option>
+                  <option>SMA</option>
+                  <option>D3</option>
+                  <option>S1</option>
+                  <option>S2</option>
+                  <option>S3</option>
+                </select>
+              </div>
+              <div class="full">
+                <label for="alamat_ortu">Alamat orang tua / wali</label>
+                <textarea id="alamat_ortu" name="alamat_ortu"></textarea>
+              </div>
+              <div>
+                <label for="penghasilan">Perkiraan penghasilan orang tua</label>
+                <select id="penghasilan" name="penghasilan">
+                  <option value="">Pilih</option>
+                  <option>< 1 Juta</option>
+                  <option>1 – 3 Jalur</option>
+                  <option>3 – 5 Juta</option>
+                  <option>5 – 10 Juta</option>
+                  <option>> 10 Juta</option>
+                </select>
+              </div>
+            </div>
+            <div class="errors" id="err-2"></div>
+          </div>
+
+          <!-- 3. Data Pendidikan -->
+          <div class="slide" data-step="3">
+            <h2 class="title">3. Data Pendidikan</h2>
+            <p class="desc">Riwayat pendidikan terakhir dan nilai.</p>
+            <div class="grid">
+              <div>
+                <label for="asal_sekolah">Asal sekolah (SMA/SMK/MA) *</label>
+                <input
+                  id="asal_sekolah"
+                  name="asal_sekolah"
+                  type="text"
+                  required
+                />
+              </div>
+              <div>
+                <label for="tahun_lulus">Tahun lulus *</label>
+                <input
+                  id="tahun_lulus"
+                  name="tahun_lulus"
+                  type="number"
+                  min="1900"
+                  max="2100"
+                  required
+                />
+              </div>
+              <div>
+                <label for="jurusan_sekolah">Jurusan sekolah</label>
+                <input
+                  id="jurusan_sekolah"
+                  name="jurusan_sekolah"
+                  type="text"
+                />
+              </div>
+              <div>
+                <label for="nilai_rata">Nilai rata-rata / IPK (opsional)</label>
+                <input
+                  id="nilai_rata"
+                  name="nilai_rata"
+                  type="text"
+                  placeholder="cth: 8.45 / 3.20"
+                />
+              </div>
+              <div class="full">
+                <label for="no_ijazah">Nomor ijazah / SKHUN (jika ada)</label>
+                <input id="no_ijazah" name="no_ijazah" type="text" />
+              </div>
+            </div>
+            <div class="errors" id="err-3"></div>
+          </div>
+
+          <!-- 4. Program Studi Pilihan -->
+          <div class="slide" data-step="4">
+            <h2 class="title">4. Program Studi & Jalur Masuk</h2>
+            <p class="desc">
+              Pilih program studi dan jalur masuk yang diinginkan.
+            </p>
+            <div class="grid">
+              <div>
+                <label for="pil1">Pilihan 1 *</label>
+                <select id="pil1" name="pil1" required>
+                  <option value="">Pilih program studi</option>
+                  <option>Teknik Informatika</option>
+                  <option>Sistem Informasi</option>
+                  <option>Manajemen</option>
+                  <option>Akuntansi</option>
+                  <option>Psikologi</option>
+                  <option>Ilmu Komunikasi</option>
+                </select>
+              </div>
+              <div>
+                <label for="pil2">Pilihan 2</label>
+                <select id="pil2" name="pil2">
+                  <option value="">(Opsional)</option>
+                  <option>Teknik Informatika</option>
+                  <option>Sistem Informasi</option>
+                  <option>Manajemen</option>
+                  <option>Akuntansi</option>
+                  <option>Psikologi</option>
+                </select>
+              </div>
+              <div>
+                <label for="jalur">Jalur masuk *</label>
+                <select id="jalur" name="jalur" required>
+                  <option value="">Pilih</option>
+                  <option>SNBP (Undangan)</option>
+                  <option>SNBT (UTBK)</option>
+                  <option>Mandiri</option>
+                  <option>Beasiswa</option>
+                </select>
+              </div>
+              <div>
+                <label for="catatan">Catatan / preferensi</label>
+                <input
+                  id="catatan"
+                  name="catatan"
+                  type="text"
+                  placeholder="cth: butuh akses difabel, beasiswa prestasi"
+                />
+              </div>
+            </div>
+            <div class="errors" id="err-4"></div>
+          </div>
+
+          <!-- 5. Dokumen -->
+          <div class="slide" data-step="5">
+            <h2 class="title">5. Dokumen Pendukung</h2>
+            <p class="desc">Unggah dokumen yang diminta (scan/foto jelas).</p>
+            <div class="grid">
+              <div class="full">
+                <label for="scan_ktp">Scan KTP / Kartu Pelajar *</label>
+                <input
+                  id="scan_ktp"
+                  name="scan_ktp"
+                  type="file"
+                  class="file"
+                  accept="image/*,application/pdf"
+                  required
+                />
+              </div>
+              <div class="full">
+                <label for="scan_ijazah"
+                  >Scan Ijazah / Surat Keterangan Lulus</label
+                >
+                <input
+                  id="scan_ijazah"
+                  name="scan_ijazah"
+                  type="file"
+                  class="file"
+                  accept="image/*,application/pdf"
+                />
+              </div>
+              <div class="full">
+                <label for="scan_rapor">Scan Rapor (opsional)</label>
+                <input
+                  id="scan_rapor"
+                  name="scan_rapor"
+                  type="file"
+                  class="file"
+                  accept="image/*,application/pdf"
+                />
+              </div>
+              <div class="full">
+                <label for="bukti_bayar"
+                  >Bukti pembayaran pendaftaran (jika ada)</label
+                >
+                <input
+                  id="bukti_bayar"
+                  name="bukti_bayar"
+                  type="file"
+                  class="file"
+                  accept="image/*,application/pdf"
+                />
+              </div>
+            </div>
+            <div class="errors" id="err-5"></div>
+          </div>
+
+          <!-- 6. Konfirmasi / Review -->
+          <div class="slide" data-step="6">
+            <h2 class="title">6. Konfirmasi & Kirim</h2>
+            <p class="desc">
+              Cek kembali data sebelum submit. Setelah submit, data dikirim ke
+              sistem pendaftaran.
+            </p>
+            <div class="summary" id="review">
+              <!-- Filled dynamically -->
+              <div
+                style="
+                  text-align: center;
+                  margin-bottom: 8px;
+                  color: var(--muted);
+                "
+              >
+                Menampilkan ringkasan singkat data Anda
+              </div>
+              <div id="summaryRows"></div>
+            </div>
+
+            <div style="margin-top: 10px; font-size: 13px; color: var(--muted)">
+              <label style="display: flex; gap: 8px; align-items: center">
+                <input id="agree" name="agree" type="checkbox" required /> Saya
+                menyatakan data yang saya isi adalah benar.
+              </label>
+            </div>
+            <div class="errors" id="err-6"></div>
+          </div>
+
+          <!-- Actions -->
+          <div class="actions" aria-hidden="false">
+            <button
+              type="button"
+              class="btn ghost"
+              id="btnPrev"
+              style="visibility: hidden"
+            >
+              Prev
+            </button>
+            <div style="display: flex; gap: 10px">
+              <button type="button" class="btn" id="btnNext">Next</button>
+              <button
+                type="submit"
+                class="btn"
+                id="btnSubmit"
+                style="display: none"
+              >
+                Submit
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </div>
+</body>
+</html>
